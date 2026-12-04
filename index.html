@@ -387,7 +387,8 @@
             hidden>Aulão de Exatas</button>
         </div>
         <!-- Para adicionar fotos de novos eventos, inclua um novo figure com a categoria correspondente em data-gallery-category. O filtro acima será exibido automaticamente. -->
-        <div class="photo-gallery">
+        <div class="gallery-carousel" role="region" aria-label="Galeria de fotos" aria-roledescription="carrossel">
+          <div class="photo-gallery" id="photo-gallery">
           <figure class="gallery-item gallery-item--wide reveal" data-gallery-category="cursinho"><img
               src="./assets/gallery/aulas-cursinho-profAdao.webp" alt="Professor conduzindo aula em sala do cursinho"
               width="750" height="1000" loading="lazy" decoding="async">
@@ -488,6 +489,16 @@
               alt="Professora explicando conteúdo no Aulão SOS ENEM 2025" width="750" height="1000" loading="lazy" decoding="async">
             <figcaption><span>Aulões SOS ENEM · 2025</span>Reta final com propósito</figcaption>
           </figure>
+          </div>
+          <div class="gallery-carousel-controls">
+            <p class="gallery-carousel-status" aria-live="polite"></p>
+            <div class="gallery-carousel-buttons">
+              <button class="gallery-carousel-button" type="button" aria-label="Foto anterior"
+                aria-controls="photo-gallery" data-gallery-previous>←</button>
+              <button class="gallery-carousel-button" type="button" aria-label="Próxima foto"
+                aria-controls="photo-gallery" data-gallery-next>→</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>

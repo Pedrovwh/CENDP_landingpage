@@ -28,6 +28,33 @@ document.querySelectorAll('.main-nav a').forEach(link => link.addEventListener('
 
 const galleryFilters = document.querySelectorAll('[data-gallery-filter]');
 const galleryItems = document.querySelectorAll('[data-gallery-category]');
+const galleryTrack = document.getElementById('photo-gallery');
+const galleryPrevious = document.querySelector('[data-gallery-previous]');
+const galleryNext = document.querySelector('[data-gallery-next]');
+const galleryStatus = document.querySelector('.gallery-carousel-status');
+
+function updateGalleryCarousel() {
+  const visibleItems = [...galleryItems].filter(item => !item.hidden);
+  const trackLeft = galleryTrack.getBoundingClientRect().left;
+  const currentIndex = visibleItems.reduce((closestIndex, item, index) => {
+    const itemLeft = item.getBoundingClientRect().left - trackLeft + galleryTrack.scrollLeft;
+    const closestItemLeft = visibleItems[closestIndex].getBoundingClientRect().left - trackLeft + galleryTrack.scrollLeft;
+    return Math.abs(itemLeft - galleryTrack.scrollLeft) < Math.abs(closestItemLeft - galleryTrack.scrollLeft)
+      ? index
+      : closestIndex;
+  }, 0);
+
+  galleryStatus.textContent = visibleItems.length ? `Foto ${currentIndex + 1} de ${visibleItems.length}` : '';
+  galleryPrevious.disabled = galleryTrack.scrollLeft <= 1;
+  galleryNext.disabled = galleryTrack.scrollLeft + galleryTrack.clientWidth >= galleryTrack.scrollWidth - 1;
+}
+
+function scrollGallery(direction) {
+  const visibleItems = [...galleryItems].filter(item => !item.hidden);
+  const itemWidth = visibleItems[0]?.getBoundingClientRect().width || galleryTrack.clientWidth;
+  const gap = parseFloat(getComputedStyle(galleryTrack).gap) || 0;
+  galleryTrack.scrollBy({ left: direction * (itemWidth + gap), behavior: 'smooth' });
+}
 
 galleryFilters.forEach(button => {
   const category = button.dataset.galleryFilter;
@@ -45,7 +72,15 @@ galleryFilters.forEach(button => button.addEventListener('click', () => {
   galleryItems.forEach(item => {
     item.hidden = category !== 'all' && item.dataset.galleryCategory !== category;
   });
+  galleryTrack.scrollTo({ left: 0 });
+  updateGalleryCarousel();
 }));
+
+galleryPrevious.addEventListener('click', () => scrollGallery(-1));
+galleryNext.addEventListener('click', () => scrollGallery(1));
+galleryTrack.addEventListener('scroll', updateGalleryCarousel, { passive: true });
+window.addEventListener('resize', updateGalleryCarousel);
+updateGalleryCarousel();
 
 const galleryModal = document.getElementById('gallery-modal');
 const galleryModalImage = galleryModal.querySelector('.gallery-modal-image');
